@@ -70,6 +70,7 @@ src/
 - `evidence_files` had `storeDataAsText: false` but no upload handler, so uploads never reached the result. `surveys/files.ts` adds one.
 - `widthMode` is `responsive` (was `static`) so the form fills the AdminLTE card; one progress bar at the top (was top and bottom); page titles no longer start with numbers, because the progress bar or steps already number them.
 - Removed `logoPosition` (no logo is set) and empty `title` values on HTML elements.
+- `injured_people` is no longer `isRequired`: `minPanelCount: 1` and the required fields already demand one complete entry, and SurveyJS 3.2 counts a required table or dynamic panel with rendered entries as one required answer, so the progress bar showed the finished page as not visited.
 
 ## Credits
 

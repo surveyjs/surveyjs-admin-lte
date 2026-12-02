@@ -43,6 +43,39 @@ describe('new customer form', () => {
     model.dispose()
   })
 
+  it('asks for the industry only for business and nonprofit customers', () => {
+    const model = createSurvey()
+    const industry = model.getQuestionByName('industry')
+    expect(industry.isVisible).toBe(false)
+    model.setValue('customerType', 'individual')
+    expect(industry.isVisible).toBe(false)
+    model.setValue('customerType', 'business')
+    expect(industry.isVisible).toBe(true)
+    model.setValue('customerType', 'nonprofit')
+    expect(industry.isVisible).toBe(true)
+    model.dispose()
+  })
+
+  it('requires at least one complete contact', () => {
+    const model = createSurvey()
+    const contacts = model.getQuestionByName('contacts')
+    expect(contacts.hasErrors(true)).toBe(true)
+    contacts.value = exampleData().contacts
+    expect(contacts.hasErrors(true)).toBe(false)
+    model.dispose()
+  })
+
+  it('counts a completed contacts page as done once its table is rendered', () => {
+    // The progress bar marks a page done when all required answers are given.
+    // Rendering the table builds its rows; a required matrix with built rows
+    // then reports one required answer instead of one per required cell.
+    const model = createSurvey(exampleData())
+    void model.getQuestionByName('contacts').visibleRows
+    const info = model.getPageByName('contactsPage').getProgressInfo()
+    expect(info.requiredAnsweredQuestionCount).toBe(info.requiredQuestionCount)
+    model.dispose()
+  })
+
   it('stores annual revenue once, as the expression question', () => {
     expect(surveyJson).not.toHaveProperty('calculatedValues')
     const model = createSurvey({ estimatedMonthlySpend: 1000 })

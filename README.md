@@ -64,9 +64,13 @@ npm run test:site      # builds the site and tests it under /demo/
 
 ## Versions
 
-AdminLTE 4.10.0, Bootstrap 5.3.8, Bootstrap Icons 1.13.1, SurveyJS `survey-core` / `survey-react-ui` 3.2.3, React 19, Vite 8, TypeScript 7. Each template pins its own versions in its `package.json` and `package-lock.json`.
+AdminLTE 4.10.0, Bootstrap 5.3.8, Bootstrap Icons 1.13.1, SurveyJS `survey-core` / `survey-react-ui` 3.2.8, React 19, Vite 8, TypeScript 7. Each template pins its own versions in its `package.json` and `package-lock.json`.
 
 SurveyJS renders with Bootstrap markup through the official theme adapter (`survey-core/themes/adapters/bootstrap-default.css` + `setupThemeAdapter('bootstrap')`). AdminLTE's and Bootstrap's JavaScript are not loaded; React toggles the AdminLTE sidebar classes.
+
+## Known limitations
+
+- Date and date-time questions use the browser's native picker. Its pop-up is drawn by the browser, so page CSS cannot style it or give it a border; in Chrome on Windows it can look frameless next to AdminLTE cards. Use a third-party date picker as a [custom question](https://surveyjs.io/form-library/documentation/customize-question-types-third-party-component-integration-react) if it must match the theme.
 
 ## License
 

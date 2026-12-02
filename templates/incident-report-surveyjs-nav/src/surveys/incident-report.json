@@ -584,7 +584,6 @@
           "name": "injured_people",
           "visibleIf": "{workplace_injury} = 'yes'",
           "title": "People injured or receiving care",
-          "isRequired": true,
           "templateElements": [
             {
               "type": "text",

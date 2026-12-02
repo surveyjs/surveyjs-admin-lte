@@ -68,6 +68,8 @@ src/
 - Boolean `defaultValue`s are `false` instead of the string `"false"`.
 - `supportingDocuments` uses `storeDataAsText: false` with the upload handler in `surveys/files.ts`, instead of embedding files as base64 in the result.
 - Removed `logoPosition` (no logo is set).
+- `industry` appears only for Business (B2B) and Nonprofit / public organization customers. Before, `<> 'individual'` showed this required question while Customer type was still empty.
+- `contacts` is no longer `isRequired`: `minRowCount: 1` and the required columns already demand one complete contact, and SurveyJS 3.2 counts a required table or dynamic panel with rendered entries as one required answer, so the progress bar showed the finished page as not visited.
 
 ## Credits
 

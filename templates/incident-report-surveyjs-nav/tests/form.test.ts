@@ -79,6 +79,48 @@ describe('incident report form', () => {
     model.dispose()
   })
 
+  it('requires at least one complete entry for injured people', () => {
+    const model = createSurvey({
+      incident_type: 'workplace',
+      workplace_injury: 'yes',
+    })
+    const injured = model.getQuestionByName('injured_people')
+    expect(injured.isVisible).toBe(true)
+    expect(injured.hasErrors(true)).toBe(true)
+    injured.value = [
+      {
+        person_name: 'Jamie Taylor',
+        person_role: 'employee',
+        injury_summary: 'Cut on the left hand',
+      },
+    ]
+    expect(injured.hasErrors(true)).toBe(false)
+    model.dispose()
+  })
+
+  it('counts a completed injured-people page as done once its entries are rendered', () => {
+    // The progress bar marks a page done when all required answers are given.
+    // A required dynamic panel with rendered entries reports one required
+    // answer instead of one per required field.
+    const model = createSurvey({
+      incident_type: 'workplace',
+      workplace_injury: 'yes',
+      injured_people: [
+        {
+          person_name: 'Jamie Taylor',
+          person_role: 'employee',
+          injury_summary: 'Cut on the left hand',
+        },
+      ],
+    })
+    const injured = model.getQuestionByName('injured_people')
+    void injured.panels
+    const info = injured.getProgressInfo()
+    expect(info.requiredQuestionCount).toBe(3)
+    expect(info.requiredAnsweredQuestionCount).toBe(3)
+    model.dispose()
+  })
+
   it('requires an incident title and description', () => {
     const model = createSurvey()
     expect(model.getQuestionByName('incident_title').isRequired).toBe(true)

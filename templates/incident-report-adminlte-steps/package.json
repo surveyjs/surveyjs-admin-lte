@@ -21,8 +21,8 @@
     "bootstrap-icons": "1.13.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "survey-core": "3.2.3",
-    "survey-react-ui": "3.2.3"
+    "survey-core": "3.2.8",
+    "survey-react-ui": "3.2.8"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
